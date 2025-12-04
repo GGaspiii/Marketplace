@@ -1,0 +1,993 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+}
+
+/* Scrollbar personalizado */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.05);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(96, 165, 250, 0.5);
+  border-radius: 4px;
+  transition: background 0.3s ease;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(96, 165, 250, 0.7);
+}
+
+/* Animaciones Apple-style mejoradas */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 0.85;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInScale {
+  from {
+    opacity: 0;
+    transform: translateY(30px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    left: -100%;
+  }
+  100% {
+    left: 200%;
+  }
+}
+
+@keyframes gradientShift {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  33% {
+    background-position: 100% 50%;
+  }
+  66% {
+    background-position: 50% 100%;
+  }
+}
+
+@keyframes floatParticle {
+  0%, 100% {
+    transform: translateY(0) translateX(0) scale(1);
+    opacity: 0.6;
+  }
+  25% {
+    transform: translateY(-20px) translateX(10px) scale(1.2);
+    opacity: 1;
+  }
+  50% {
+    transform: translateY(-35px) translateX(-5px) scale(0.8);
+    opacity: 0.7;
+  }
+  75% {
+    transform: translateY(-15px) translateX(-15px) scale(1.1);
+    opacity: 0.9;
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translate(-50%, -50%) translateY(0px) translateX(0px);
+    opacity: 0.6;
+  }
+  33% {
+    transform: translate(-50%, -50%) translateY(-40px) translateX(30px);
+    opacity: 0.8;
+  }
+  66% {
+    transform: translate(-50%, -50%) translateY(30px) translateX(-25px);
+    opacity: 0.7;
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 0.6;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes glow {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(0, 113, 227, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 40px rgba(0, 113, 227, 0.6);
+  }
+}
+
+/* Scroll suave */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Fuente Apple-style */
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* Microanimación para hover */
+@keyframes subtleScale {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.01);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* Animaciones elegantes para modal de oficinas */
+@keyframes modalBackdropFadeIn {
+  from {
+    opacity: 0;
+    backdrop-filter: blur(0px);
+    -webkit-backdrop-filter: blur(0px);
+  }
+  to {
+    opacity: 1;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+}
+
+@keyframes modalContentSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.96);
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0px);
+  }
+}
+
+@keyframes galleryImageFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(15px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes modalHeaderFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Animaciones de fondo para modal */
+@keyframes gradientShift {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes backgroundFlow {
+  0% {
+    transform: translate(0%, 0%) rotate(0deg);
+    opacity: 0.6;
+  }
+  25% {
+    transform: translate(10%, -10%) rotate(90deg);
+    opacity: 0.8;
+  }
+  50% {
+    transform: translate(-5%, 5%) rotate(180deg);
+    opacity: 0.7;
+  }
+  75% {
+    transform: translate(-10%, -5%) rotate(270deg);
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate(0%, 0%) rotate(360deg);
+    opacity: 0.6;
+  }
+}
+
+@keyframes particleFloat {
+  0%, 100% {
+    transform: translateY(0) translateX(0) scale(1);
+    opacity: 0.3;
+  }
+  33% {
+    transform: translateY(-30px) translateX(20px) scale(1.2);
+    opacity: 0.5;
+  }
+  66% {
+    transform: translateY(20px) translateX(-20px) scale(0.8);
+    opacity: 0.4;
+  }
+}
+
+@keyframes waveAnimation {
+  0% {
+    transform: translateX(-100%) translateY(0);
+  }
+  50% {
+    transform: translateX(0%) translateY(-20px);
+  }
+  100% {
+    transform: translateX(100%) translateY(0);
+  }
+}
+
+/* Animaciones para el título principal */
+@keyframes titleBackgroundFloat {
+  0%, 100% {
+    transform: translate(-50%, -50%) translateY(0px) translateX(0px) rotate(0deg);
+    opacity: 0.4;
+  }
+  33% {
+    transform: translate(-50%, -50%) translateY(-30px) translateX(20px) rotate(120deg);
+    opacity: 0.6;
+  }
+  66% {
+    transform: translate(-50%, -50%) translateY(20px) translateX(-20px) rotate(240deg);
+    opacity: 0.5;
+  }
+}
+
+@keyframes titleGradientShift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes titleOrbFloat {
+  0%, 100% {
+    transform: translate(-50%, -50%) scale(1) translateY(0);
+    opacity: 0.3;
+  }
+  50% {
+    transform: translate(-50%, -50%) scale(1.2) translateY(-40px);
+    opacity: 0.5;
+  }
+}
+
+/* Animación para logo Apple que cambia a ipro con destello - Fluida y dinámica */
+@keyframes appleGoldGlow {
+  0%, 40% {
+    filter: brightness(1) saturate(1) blur(0px);
+    opacity: 0.15;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  5% {
+    filter: brightness(1.02) saturate(1.005) blur(0.1px);
+    opacity: 0.17;
+    transform: translate(-50%, -50%) scale(1.02);
+  }
+  8% {
+    filter: brightness(1.03) saturate(1.01) blur(0.15px);
+    opacity: 0.19;
+    transform: translate(-50%, -50%) scale(1.03);
+  }
+  11% {
+    filter: brightness(1.04) saturate(1.015) blur(0.2px);
+    opacity: 0.22;
+    transform: translate(-50%, -50%) scale(1.04);
+  }
+  14% {
+    filter: brightness(1.05) saturate(1.02) blur(0.25px);
+    opacity: 0.26;
+    transform: translate(-50%, -50%) scale(1.05);
+  }
+  17% {
+    filter: brightness(1.06) saturate(1.025) blur(0.3px);
+    opacity: 0.31;
+    transform: translate(-50%, -50%) scale(1.06);
+  }
+  20% {
+    filter: brightness(1.08) saturate(1.03) blur(0.35px);
+    opacity: 0.37;
+    transform: translate(-50%, -50%) scale(1.07);
+  }
+  22% {
+    filter: brightness(1.1) saturate(1.04) blur(0.4px);
+    opacity: 0.43;
+    transform: translate(-50%, -50%) scale(1.08);
+  }
+  24% {
+    filter: brightness(1.13) saturate(1.05) blur(0.45px) drop-shadow(0 0 20px rgba(255, 255, 255, 0.25)) drop-shadow(0 0 40px rgba(255, 255, 255, 0.15));
+    opacity: 0.5;
+    transform: translate(-50%, -50%) scale(1.09);
+  }
+  25% {
+    filter: brightness(1.15) saturate(1.06) blur(0.5px) drop-shadow(0 0 25px rgba(255, 255, 255, 0.3)) drop-shadow(0 0 50px rgba(255, 255, 255, 0.2));
+    opacity: 0.54;
+    transform: translate(-50%, -50%) scale(1.1);
+  }
+  26% {
+    filter: brightness(1.18) saturate(1.07) blur(0.55px) drop-shadow(0 0 30px rgba(255, 255, 255, 0.35)) drop-shadow(0 0 60px rgba(255, 255, 255, 0.22));
+    opacity: 0.59;
+    transform: translate(-50%, -50%) scale(1.11);
+  }
+  27% {
+    filter: brightness(1.2) saturate(1.08) blur(0.6px) drop-shadow(0 0 32px rgba(255, 255, 255, 0.38)) drop-shadow(0 0 65px rgba(255, 255, 255, 0.24));
+    opacity: 0.64;
+    transform: translate(-50%, -50%) scale(1.12);
+  }
+  27.5% {
+    filter: brightness(1.22) saturate(1.09) blur(0.65px) drop-shadow(0 0 35px rgba(255, 255, 255, 0.4)) drop-shadow(0 0 70px rgba(255, 255, 255, 0.25));
+    opacity: 0.68;
+    transform: translate(-50%, -50%) scale(1.13);
+  }
+  28% {
+    filter: brightness(1.24) saturate(1.1) blur(0.7px) drop-shadow(0 0 38px rgba(255, 255, 255, 0.42)) drop-shadow(0 0 75px rgba(255, 255, 255, 0.27));
+    opacity: 0.72;
+    transform: translate(-50%, -50%) scale(1.14);
+  }
+  28.5% {
+    filter: brightness(1.25) saturate(1.11) blur(0.7px) drop-shadow(0 0 40px rgba(255, 255, 255, 0.45)) drop-shadow(0 0 80px rgba(255, 255, 255, 0.28));
+    opacity: 0.75;
+    transform: translate(-50%, -50%) scale(1.15);
+  }
+  29% {
+    filter: brightness(1.23) saturate(1.1) blur(0.65px) drop-shadow(0 0 38px rgba(255, 255, 255, 0.42)) drop-shadow(0 0 75px rgba(255, 255, 255, 0.27));
+    opacity: 0.72;
+    transform: translate(-50%, -50%) scale(1.14);
+  }
+  30% {
+    filter: brightness(1.2) saturate(1.09) blur(0.6px) drop-shadow(0 0 35px rgba(255, 255, 255, 0.4)) drop-shadow(0 0 70px rgba(255, 255, 255, 0.25));
+    opacity: 0.68;
+    transform: translate(-50%, -50%) scale(1.13);
+  }
+  32% {
+    filter: brightness(1.15) saturate(1.08) blur(0.5px);
+    opacity: 0.58;
+    transform: translate(-50%, -50%) scale(1.1);
+  }
+  34% {
+    filter: brightness(1.12) saturate(1.06) blur(0.45px);
+    opacity: 0.48;
+    transform: translate(-50%, -50%) scale(1.08);
+  }
+  36% {
+    filter: brightness(1.08) saturate(1.04) blur(0.35px);
+    opacity: 0.38;
+    transform: translate(-50%, -50%) scale(1.06);
+  }
+  38% {
+    filter: brightness(1.04) saturate(1.02) blur(0.25px);
+    opacity: 0.28;
+    transform: translate(-50%, -50%) scale(1.03);
+  }
+  40%, 90% {
+    filter: brightness(1) saturate(1) blur(0px);
+    opacity: 0.15;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  45% {
+    filter: brightness(1.02) saturate(1.005) blur(0.1px);
+    opacity: 0.17;
+    transform: translate(-50%, -50%) scale(1.02);
+  }
+  48% {
+    filter: brightness(1.03) saturate(1.01) blur(0.15px);
+    opacity: 0.19;
+    transform: translate(-50%, -50%) scale(1.03);
+  }
+  51% {
+    filter: brightness(1.04) saturate(1.015) blur(0.2px);
+    opacity: 0.22;
+    transform: translate(-50%, -50%) scale(1.04);
+  }
+  54% {
+    filter: brightness(1.05) saturate(1.02) blur(0.25px);
+    opacity: 0.26;
+    transform: translate(-50%, -50%) scale(1.05);
+  }
+  57% {
+    filter: brightness(1.06) saturate(1.025) blur(0.3px);
+    opacity: 0.31;
+    transform: translate(-50%, -50%) scale(1.06);
+  }
+  60% {
+    filter: brightness(1.08) saturate(1.03) blur(0.35px);
+    opacity: 0.37;
+    transform: translate(-50%, -50%) scale(1.07);
+  }
+  62% {
+    filter: brightness(1.1) saturate(1.04) blur(0.4px);
+    opacity: 0.43;
+    transform: translate(-50%, -50%) scale(1.08);
+  }
+  64% {
+    filter: brightness(1.13) saturate(1.05) blur(0.45px) drop-shadow(0 0 20px rgba(255, 255, 255, 0.25)) drop-shadow(0 0 40px rgba(255, 255, 255, 0.15));
+    opacity: 0.5;
+    transform: translate(-50%, -50%) scale(1.09);
+  }
+  65% {
+    filter: brightness(1.15) saturate(1.06) blur(0.5px) drop-shadow(0 0 25px rgba(255, 255, 255, 0.3)) drop-shadow(0 0 50px rgba(255, 255, 255, 0.2));
+    opacity: 0.54;
+    transform: translate(-50%, -50%) scale(1.1);
+  }
+  66% {
+    filter: brightness(1.18) saturate(1.07) blur(0.55px) drop-shadow(0 0 30px rgba(255, 255, 255, 0.35)) drop-shadow(0 0 60px rgba(255, 255, 255, 0.22));
+    opacity: 0.59;
+    transform: translate(-50%, -50%) scale(1.11);
+  }
+  67% {
+    filter: brightness(1.2) saturate(1.08) blur(0.6px) drop-shadow(0 0 32px rgba(255, 255, 255, 0.38)) drop-shadow(0 0 65px rgba(255, 255, 255, 0.24));
+    opacity: 0.64;
+    transform: translate(-50%, -50%) scale(1.12);
+  }
+  67.5% {
+    filter: brightness(1.22) saturate(1.09) blur(0.65px) drop-shadow(0 0 35px rgba(255, 255, 255, 0.4)) drop-shadow(0 0 70px rgba(255, 255, 255, 0.25));
+    opacity: 0.68;
+    transform: translate(-50%, -50%) scale(1.13);
+  }
+  68% {
+    filter: brightness(1.24) saturate(1.1) blur(0.7px) drop-shadow(0 0 38px rgba(255, 255, 255, 0.42)) drop-shadow(0 0 75px rgba(255, 255, 255, 0.27));
+    opacity: 0.72;
+    transform: translate(-50%, -50%) scale(1.14);
+  }
+  68.5% {
+    filter: brightness(1.25) saturate(1.11) blur(0.7px) drop-shadow(0 0 40px rgba(255, 255, 255, 0.45)) drop-shadow(0 0 80px rgba(255, 255, 255, 0.28));
+    opacity: 0.75;
+    transform: translate(-50%, -50%) scale(1.15);
+  }
+  69% {
+    filter: brightness(1.23) saturate(1.1) blur(0.65px) drop-shadow(0 0 38px rgba(255, 255, 255, 0.42)) drop-shadow(0 0 75px rgba(255, 255, 255, 0.27));
+    opacity: 0.72;
+    transform: translate(-50%, -50%) scale(1.14);
+  }
+  70% {
+    filter: brightness(1.2) saturate(1.09) blur(0.6px) drop-shadow(0 0 35px rgba(255, 255, 255, 0.4)) drop-shadow(0 0 70px rgba(255, 255, 255, 0.25));
+    opacity: 0.68;
+    transform: translate(-50%, -50%) scale(1.13);
+  }
+  72% {
+    filter: brightness(1.15) saturate(1.08) blur(0.5px);
+    opacity: 0.58;
+    transform: translate(-50%, -50%) scale(1.1);
+  }
+  74% {
+    filter: brightness(1.12) saturate(1.06) blur(0.45px);
+    opacity: 0.48;
+    transform: translate(-50%, -50%) scale(1.08);
+  }
+  76% {
+    filter: brightness(1.08) saturate(1.04) blur(0.35px);
+    opacity: 0.38;
+    transform: translate(-50%, -50%) scale(1.06);
+  }
+  78% {
+    filter: brightness(1.04) saturate(1.02) blur(0.25px);
+    opacity: 0.28;
+    transform: translate(-50%, -50%) scale(1.03);
+  }
+  80% {
+    filter: brightness(1.02) saturate(1.005) blur(0.15px);
+    opacity: 0.22;
+    transform: translate(-50%, -50%) scale(1.01);
+  }
+  85% {
+    filter: brightness(1.01) saturate(1.002) blur(0.05px);
+    opacity: 0.17;
+    transform: translate(-50%, -50%) scale(1.005);
+  }
+  90%, 100% {
+    filter: brightness(1) saturate(1) blur(0px);
+    opacity: 0.15;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+/* Animación para desvanecer/aparecer el logo de Apple - Transición lenta sin superposición */
+@keyframes appleFadeOut {
+  0%, 30% {
+    opacity: 1;
+    transform: scale(1);
+    filter: blur(0px);
+  }
+  35% {
+    opacity: 0.8;
+    transform: scale(1.02);
+    filter: blur(0.2px);
+  }
+  40% {
+    opacity: 0.5;
+    transform: scale(1.04);
+    filter: blur(0.4px);
+  }
+  45% {
+    opacity: 0.2;
+    transform: scale(1.06);
+    filter: blur(0.6px);
+  }
+  50% {
+    opacity: 0;
+    transform: scale(1.08);
+    filter: blur(0.8px);
+  }
+  50%, 78% {
+    opacity: 0;
+    transform: scale(1.08);
+    filter: blur(0.8px);
+  }
+  82% {
+    opacity: 0.3;
+    transform: scale(1.04);
+    filter: blur(0.4px);
+  }
+  86% {
+    opacity: 0.6;
+    transform: scale(1.02);
+    filter: blur(0.2px);
+  }
+  90% {
+    opacity: 0.9;
+    transform: scale(1.01);
+    filter: blur(0.1px);
+  }
+  95%, 100% {
+    opacity: 1;
+    transform: scale(1);
+    filter: blur(0px);
+  }
+}
+
+/* Animación para mostrar/ocultar el logo de ipro - Fluida y dinámica */
+@keyframes iproFadeIn {
+  0%, 50% {
+    opacity: 0;
+    transform: scale(0.96);
+    filter: brightness(1) blur(0.5px);
+  }
+  50.5% {
+    opacity: 0.04;
+    transform: scale(0.9605);
+    filter: brightness(1.005) blur(0.495px);
+  }
+  51% {
+    opacity: 0.08;
+    transform: scale(0.961);
+    filter: brightness(1.01) blur(0.49px);
+  }
+  51.5% {
+    opacity: 0.12;
+    transform: scale(0.9615);
+    filter: brightness(1.015) blur(0.485px);
+  }
+  52% {
+    opacity: 0.16;
+    transform: scale(0.962);
+    filter: brightness(1.02) blur(0.48px);
+  }
+  52.5% {
+    opacity: 0.2;
+    transform: scale(0.9625);
+    filter: brightness(1.025) blur(0.475px);
+  }
+  53% {
+    opacity: 0.24;
+    transform: scale(0.963);
+    filter: brightness(1.03) blur(0.47px);
+  }
+  53.5% {
+    opacity: 0.28;
+    transform: scale(0.9635);
+    filter: brightness(1.035) blur(0.465px);
+  }
+  54% {
+    opacity: 0.32;
+    transform: scale(0.964);
+    filter: brightness(1.04) blur(0.46px);
+  }
+  54.5% {
+    opacity: 0.36;
+    transform: scale(0.9645);
+    filter: brightness(1.045) blur(0.455px);
+  }
+  55% {
+    opacity: 0.4;
+    transform: scale(0.965);
+    filter: brightness(1.05) blur(0.45px);
+  }
+  55.5% {
+    opacity: 0.44;
+    transform: scale(0.9655);
+    filter: brightness(1.055) blur(0.445px);
+  }
+  56% {
+    opacity: 0.48;
+    transform: scale(0.966);
+    filter: brightness(1.06) blur(0.44px);
+  }
+  56.5% {
+    opacity: 0.52;
+    transform: scale(0.9665);
+    filter: brightness(1.065) blur(0.435px);
+  }
+  57% {
+    opacity: 0.56;
+    transform: scale(0.967);
+    filter: brightness(1.07) blur(0.43px);
+  }
+  57.5% {
+    opacity: 0.6;
+    transform: scale(0.9675);
+    filter: brightness(1.075) blur(0.425px);
+  }
+  58% {
+    opacity: 0.64;
+    transform: scale(0.968);
+    filter: brightness(1.08) blur(0.42px);
+  }
+  58.5% {
+    opacity: 0.68;
+    transform: scale(0.9685);
+    filter: brightness(1.085) blur(0.415px);
+  }
+  59% {
+    opacity: 0.72;
+    transform: scale(0.969);
+    filter: brightness(1.09) blur(0.41px);
+  }
+  59.5% {
+    opacity: 0.76;
+    transform: scale(0.9695);
+    filter: brightness(1.095) blur(0.405px);
+  }
+  60% {
+    opacity: 0.8;
+    transform: scale(0.97);
+    filter: brightness(1.1) blur(0.4px);
+  }
+  60.5% {
+    opacity: 0.83;
+    transform: scale(0.971);
+    filter: brightness(1.11) blur(0.39px);
+  }
+  61% {
+    opacity: 0.86;
+    transform: scale(0.972);
+    filter: brightness(1.12) blur(0.38px);
+  }
+  61.5% {
+    opacity: 0.89;
+    transform: scale(0.973);
+    filter: brightness(1.13) blur(0.37px);
+  }
+  62% {
+    opacity: 0.92;
+    transform: scale(0.974);
+    filter: brightness(1.14) blur(0.36px);
+  }
+  62.5% {
+    opacity: 0.94;
+    transform: scale(0.975);
+    filter: brightness(1.15) blur(0.35px);
+  }
+  63% {
+    opacity: 0.96;
+    transform: scale(0.976);
+    filter: brightness(1.16) blur(0.34px);
+  }
+  63.5% {
+    opacity: 0.97;
+    transform: scale(0.977);
+    filter: brightness(1.17) blur(0.33px);
+  }
+  64% {
+    opacity: 0.98;
+    transform: scale(0.978);
+    filter: brightness(1.18) blur(0.32px);
+  }
+  64.5% {
+    opacity: 0.985;
+    transform: scale(0.979);
+    filter: brightness(1.19) blur(0.31px);
+  }
+  65% {
+    opacity: 0.99;
+    transform: scale(0.98);
+    filter: brightness(1.2) blur(0.3px);
+  }
+  65.5% {
+    opacity: 0.992;
+    transform: scale(0.982);
+    filter: brightness(1.22) blur(0.28px);
+  }
+  66% {
+    opacity: 0.994;
+    transform: scale(0.984);
+    filter: brightness(1.24) blur(0.26px);
+  }
+  66.5% {
+    opacity: 0.996;
+    transform: scale(0.986);
+    filter: brightness(1.26) blur(0.24px);
+  }
+  67% {
+    opacity: 0.998;
+    transform: scale(0.988);
+    filter: brightness(1.28) blur(0.22px);
+  }
+  67.5% {
+    opacity: 0.999;
+    transform: scale(0.99);
+    filter: brightness(1.3) blur(0.2px);
+  }
+  68% {
+    opacity: 1;
+    transform: scale(0.995);
+    filter: brightness(1.32) blur(0.18px) drop-shadow(0 0 18px rgba(255, 255, 255, 0.22)) drop-shadow(0 0 36px rgba(255, 255, 255, 0.14));
+  }
+  68.5% {
+    opacity: 1;
+    transform: scale(1);
+    filter: brightness(1.34) blur(0.16px) drop-shadow(0 0 20px rgba(255, 255, 255, 0.25)) drop-shadow(0 0 40px rgba(255, 255, 255, 0.16));
+  }
+  69% {
+    opacity: 1;
+    transform: scale(1.005);
+    filter: brightness(1.36) blur(0.14px) drop-shadow(0 0 22px rgba(255, 255, 255, 0.28)) drop-shadow(0 0 44px rgba(255, 255, 255, 0.18));
+  }
+  69.5% {
+    opacity: 1;
+    transform: scale(1.01);
+    filter: brightness(1.38) blur(0.12px) drop-shadow(0 0 24px rgba(255, 255, 255, 0.3)) drop-shadow(0 0 48px rgba(255, 255, 255, 0.2));
+  }
+  70% {
+    opacity: 1;
+    transform: scale(1.08);
+    filter: brightness(1.3) blur(0.05px) drop-shadow(0 0 32px rgba(255, 255, 255, 0.38)) drop-shadow(0 0 64px rgba(255, 255, 255, 0.28));
+  }
+  72.5% {
+    opacity: 1;
+    transform: scale(1.1);
+    filter: brightness(1.28) blur(0.36px) drop-shadow(0 0 30px rgba(255, 255, 255, 0.36)) drop-shadow(0 0 60px rgba(255, 255, 255, 0.26));
+  }
+  73% {
+    opacity: 1;
+    transform: scale(1.09);
+    filter: brightness(1.26) blur(0.34px) drop-shadow(0 0 28px rgba(255, 255, 255, 0.34)) drop-shadow(0 0 56px rgba(255, 255, 255, 0.24));
+  }
+  73.5% {
+    opacity: 0.98;
+    transform: scale(1.07);
+    filter: brightness(1.24) blur(0.32px) drop-shadow(0 0 26px rgba(255, 255, 255, 0.32)) drop-shadow(0 0 52px rgba(255, 255, 255, 0.22));
+  }
+  74% {
+    opacity: 0.96;
+    transform: scale(1.05);
+    filter: brightness(1.22) blur(0.3px);
+  }
+  75% {
+    opacity: 0.92;
+    transform: scale(1.03);
+    filter: brightness(1.2) blur(0.28px);
+  }
+  76% {
+    opacity: 0.88;
+    transform: scale(1.01);
+    filter: brightness(1.18) blur(0.26px);
+  }
+  77% {
+    opacity: 0.83;
+    transform: scale(0.99);
+    filter: brightness(1.16) blur(0.28px);
+  }
+  78% {
+    opacity: 0.77;
+    transform: scale(0.98);
+    filter: brightness(1.14) blur(0.3px);
+  }
+  79% {
+    opacity: 0.71;
+    transform: scale(0.978);
+    filter: brightness(1.12) blur(0.32px);
+  }
+  80% {
+    opacity: 0.64;
+    transform: scale(0.976);
+    filter: brightness(1.1) blur(0.34px);
+  }
+  81% {
+    opacity: 0.57;
+    transform: scale(0.974);
+    filter: brightness(1.08) blur(0.36px);
+  }
+  82% {
+    opacity: 0.5;
+    transform: scale(0.972);
+    filter: brightness(1.06) blur(0.38px);
+  }
+  83% {
+    opacity: 0.42;
+    transform: scale(0.97);
+    filter: brightness(1.04) blur(0.4px);
+  }
+  84% {
+    opacity: 0.35;
+    transform: scale(0.968);
+    filter: brightness(1.03) blur(0.42px);
+  }
+  85% {
+    opacity: 0.28;
+    transform: scale(0.966);
+    filter: brightness(1.02) blur(0.44px);
+  }
+  86% {
+    opacity: 0.22;
+    transform: scale(0.964);
+    filter: brightness(1.015) blur(0.46px);
+  }
+  87% {
+    opacity: 0.16;
+    transform: scale(0.962);
+    filter: brightness(1.01) blur(0.48px);
+  }
+  88% {
+    opacity: 0.11;
+    transform: scale(0.96);
+    filter: brightness(1.005) blur(0.49px);
+  }
+  89% {
+    opacity: 0.06;
+    transform: scale(0.959);
+    filter: brightness(1.002) blur(0.495px);
+  }
+  90%, 100% {
+    opacity: 0;
+    transform: scale(0.96);
+    filter: brightness(1) blur(0.5px);
+  }
+}
+
+/* Animación para transformar texto a celular */
+@keyframes textToPhone {
+  0% {
+    opacity: 1;
+    transform: scale(1);
+    filter: blur(0px);
+  }
+  20% {
+    opacity: 0.8;
+    transform: scale(0.95);
+    filter: blur(2px);
+  }
+  40% {
+    opacity: 0.3;
+    transform: scale(0.8);
+    filter: blur(5px);
+  }
+  50% {
+    opacity: 0;
+    transform: scale(0.7);
+    filter: blur(8px);
+  }
+  60% {
+    opacity: 0;
+    transform: scale(0.7);
+    filter: blur(8px);
+  }
+  80% {
+    opacity: 0.3;
+    transform: scale(0.8);
+    filter: blur(5px);
+  }
+  90% {
+    opacity: 0.8;
+    transform: scale(0.95);
+    filter: blur(2px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+    filter: blur(0px);
+  }
+}
+
+@keyframes phoneAppear {
+  0% {
+    opacity: 0;
+    transform: scale(0.5) rotate(-10deg);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.5) rotate(10deg);
+  }
+}
